@@ -1,0 +1,338 @@
+[
+  {
+    "id": "sg_late_meeting",
+    "title": "Joining a Meeting 6 Minutes Late",
+    "category": "meetings",
+    "workModes": ["remote", "hybrid", "onsite", "internship"],
+    "summary": "You ran over from a previous call or missed the bus. How do you enter without derailing the agenda?",
+    "context": "A sprint planning or client sync is already underway with 6 teammates listening to a demo.",
+    "rationale": "Interrupting a live presentation forces the speaker to stop, repeat context, and lose group momentum. A quiet, prepared entry signals respect for everyone's calendar while still letting you catch up quickly.",
+    "commonMistake": "Unmuting immediately and saying, 'Sorry I'm late! What did I miss?'",
+    "betterResponse": "Send a 1-line chat heads-up before entering if possible, join muted, take notes from what is on screen, and ask a teammate after the call for any missed action items.",
+    "linkedChecklistId": "dd_meeting_punctuality",
+    "linkedChecklistLabel": "Meeting Entry & Time Respect",
+    "roleplay": {
+      "prompt": "You just slipped into a 10-person standup 6 minutes late while the lead is walking through blockers.",
+      "speakerRole": "Team Lead",
+      "speakerCue": "Thanks for joining — we're halfway through API blockers right now.",
+      "recommendedTone": "Calm, concise, non-disruptive",
+      "estimatedSeconds": 20,
+      "audioCueSteps": [
+        "Pause and confirm your mic is muted before clicking Join.",
+        "Post a quick chat note only if you're directly called on or presenting.",
+        "Speak slowly if addressed: 'Apologies for the delay — happy to catch up async after.'",
+        "Stay on topic and hand the floor right back to the speaker."
+      ],
+      "sampleScript": "Apologies for joining a few minutes late. Please continue with the blockers — I'll review the notes after the call and ping you if I have questions.",
+      "draftOptions": [
+        {
+          "label": "Interrupting",
+          "text": "Sorry guys, traffic was crazy! Can someone quickly recap the last 5 minutes?",
+          "isRecommended": false,
+          "feedback": "Shifts focus onto your excuse and asks the whole room to repeat work."
+        },
+        {
+          "label": "Concise & respectful",
+          "text": "Apologies for the delay. Please carry on — I'll catch up from the notes after.",
+          "isRecommended": true,
+          "feedback": "Acknowledges the miss without stealing time from the agenda."
+        }
+      ],
+      "toneKeywords": ["apologies", "sorry", "continue", "notes", "after", "async", "catch up"]
+    }
+  },
+  {
+    "id": "sg_speak_up_disagree",
+    "title": "Respectfully Disagreeing in a Meeting",
+    "category": "meetings",
+    "workModes": ["remote", "hybrid", "onsite", "internship"],
+    "summary": "A senior teammate proposes an approach that could miss an important edge case.",
+    "context": "Design review with product, engineering, and your manager.",
+    "rationale": "Staying silent out of politeness lets avoidable risks ship, while blunt pushback triggers defensiveness. Framing disagreement around shared goals and curiosity keeps psychological safety high.",
+    "commonMistake": "Saying 'That won't work — we shouldn't do it that way.'",
+    "betterResponse": "Acknowledge the goal first, name the specific risk or question, and invite the group to weigh trade-offs together.",
+    "linkedChecklistId": "dd_meeting_disagree",
+    "linkedChecklistLabel": "Constructive Meeting Voice",
+    "roleplay": {
+      "prompt": "A senior engineer suggests skipping input validation for the MVP launch next Tuesday.",
+      "speakerRole": "Senior Engineer",
+      "speakerCue": "We can add validation in v2 — let's just keep it simple for Tuesday.",
+      "recommendedTone": "Curious, objective, collaborative",
+      "estimatedSeconds": 25,
+      "audioCueSteps": [
+        "Start with alignment: acknowledge the launch timeline goal.",
+        "Use 'I'm wondering' or 'Could we check' instead of 'You forgot'.",
+        "Name one concrete risk (bad data, support tickets, rework).",
+        "Offer a lightweight alternative to discuss."
+      ],
+      "sampleScript": "I'm totally aligned on hitting Tuesday. One quick risk I'm wondering about: if users enter blank fields, could that break the billing flow? What if we add a minimal required-field check now and defer the rest to v2?",
+      "draftOptions": [
+        {
+          "label": "Too blunt",
+          "text": "Skipping validation is a bad idea and will definitely break prod.",
+          "isRecommended": false,
+          "feedback": "Sounds confrontational and puts the senior teammate on the defensive."
+        },
+        {
+          "label": "Goal-aligned question",
+          "text": "Aligned on Tuesday's goal. Could we check the risk of blank inputs breaking billing, maybe with a tiny check now?",
+          "isRecommended": true,
+          "feedback": "Separates the person from the idea and offers a practical path forward."
+        }
+      ],
+      "toneKeywords": ["aligned", "goal", "risk", "wondering", "what if", "check", "trade-off"]
+    }
+  },
+  {
+    "id": "sg_slack_no_hello",
+    "title": "Asking for Help Without 'Just Hi'",
+    "category": "slack",
+    "workModes": ["remote", "hybrid", "internship"],
+    "summary": "You are blocked on a task and need a quick pointer from a busy colleague on Slack.",
+    "context": "Mid-afternoon when teammates are in deep work or across time zones.",
+    "rationale": "Sending 'Hi' and waiting forces two interruptions and adds ambiguity. Combining greeting, context, what you already tried, and a specific question respects async focus and gets faster answers.",
+    "commonMistake": "Sending: 'Hey! Are you free?' and waiting silently until they answer.",
+    "betterResponse": "Put the greeting, brief context, what you already checked, and your exact ask in one clear message.",
+    "linkedChecklistId": "dd_slack_async",
+    "linkedChecklistLabel": "Async Messaging & No-Hello",
+    "roleplay": {
+      "prompt": "Your local environment fails to connect to the staging database and you need Priya's help.",
+      "speakerRole": "Teammate (Priya)",
+      "speakerCue": "You haven't messaged yet — draft your opening Slack ping.",
+      "recommendedTone": "Clear, self-sufficient, appreciative",
+      "estimatedSeconds": 18,
+      "audioCueSteps": [
+        "Open with a friendly one-line greeting.",
+        "State what you're working on and the exact blocker.",
+        "Mention 1-2 things you already tried so they don't repeat them.",
+        "Add low-pressure urgency (e.g., 'no rush before 4 PM')."
+      ],
+      "sampleScript": "Hi Priya! I'm running the checkout tests against staging and hitting a connection timeout on port 5432. I checked my VPN and .env file — both match the wiki. Whenever you have 5 minutes today, could you point me to the right host?",
+      "draftOptions": [
+        {
+          "label": "Bare ping",
+          "text": "Hey Priya, quick question when you're free?",
+          "isRecommended": false,
+          "feedback": "Leaves Priya guessing urgency and wastes a back-and-forth turn."
+        },
+        {
+          "label": "Context-rich ask",
+          "text": "Hi Priya — hitting a staging DB timeout on port 5432. Checked VPN and .env already. When you have a moment, could you confirm the host?",
+          "isRecommended": true,
+          "feedback": "Lets her solve it in one reply without derailing her flow."
+        }
+      ],
+      "toneKeywords": ["tried", "checked", "context", "whenever", "moment", "could you", "thanks"]
+    }
+  },
+  {
+    "id": "sg_slack_after_hours",
+    "title": "Messaging After Hours & Urgency Labels",
+    "category": "slack",
+    "workModes": ["remote", "hybrid", "internship"],
+    "summary": "You finish a task at 9:30 PM and want to share an update without pressuring teammates to reply.",
+    "context": "Flexible work hours across distributed teammates.",
+    "rationale": "Late-night pings without scheduling or urgency framing can trigger stress and blur work-life boundaries. Using scheduled send or explicitly marking 'no reply needed tonight' protects team trust.",
+    "commonMistake": "Tagging @here or DMing your manager at 9:30 PM with 'Can you look at this?'",
+    "betterResponse": "Use Slack's Schedule Send for morning, or explicitly note 'No action needed tonight — sharing for tomorrow morning.'",
+    "linkedChecklistId": "dd_slack_boundaries",
+    "linkedChecklistLabel": "Channel Etiquette & Boundaries",
+    "roleplay": {
+      "prompt": "You finished the slide deck late at night and want your manager to review it tomorrow.",
+      "speakerRole": "Manager",
+      "speakerCue": "You're deciding whether to send now or schedule it for 9:00 AM.",
+      "recommendedTone": "Considerate, clear about urgency",
+      "estimatedSeconds": 15,
+      "audioCueSteps": [
+        "Decide if this actually blocks anyone tonight — usually it doesn't.",
+        "If sending now, lead with 'Not urgent / for tomorrow'.",
+        "Summarize what changed and include the direct link.",
+        "Ask for feedback by a realistic time the next day."
+      ],
+      "sampleScript": "Not urgent tonight — sharing for tomorrow morning! Updated the onboarding deck with the Q3 metrics (link attached). Could you glance at slides 4–6 before our 2 PM review?",
+      "draftOptions": [
+        {
+          "label": "Pressuring ping",
+          "text": "Hey, just sent the deck. Let me know what you think!",
+          "isRecommended": false,
+          "feedback": "Doesn't state urgency, so your manager may feel pressured to open it late."
+        },
+        {
+          "label": "Boundary-friendly",
+          "text": "No rush tonight — for tomorrow morning. Updated slides 4–6 with Q3 metrics. Okay to review before 2 PM?",
+          "isRecommended": true,
+          "feedback": "Respects off-hours boundaries while giving a clear next-day deadline."
+        }
+      ],
+      "toneKeywords": ["not urgent", "tomorrow", "no rush", "morning", "link", "review"]
+    }
+  },
+  {
+    "id": "sg_email_reply_all",
+    "title": "Handling 'Reply All' & Executive Threads",
+    "category": "email",
+    "workModes": ["remote", "hybrid", "onsite", "internship"],
+    "summary": "A company-wide or 20-person announcement asks for individual confirmations or dietary preferences.",
+    "context": "Internal email thread with leadership and cross-functional teams CC'd.",
+    "rationale": "Hitting Reply All for personal updates floods dozens of inboxes and creates frustration. Knowing when to narrow recipients shows mature judgment and protects team attention.",
+    "commonMistake": "Hitting Reply All to say 'Thanks! Vegetarian for me!' to 60 coworkers.",
+    "betterResponse": "Reply only to the organizer or sender when your answer only affects them. Reserve Reply All for updates every recipient needs to act on.",
+    "linkedChecklistId": "dd_email_recipients",
+    "linkedChecklistLabel": "Email Recipients & Subject Clarity",
+    "roleplay": {
+      "prompt": "HR emails 50 interns asking for T-shirt sizes and dietary preferences by Friday.",
+      "speakerRole": "HR Coordinator",
+      "speakerCue": "Check the To/CC fields before composing your response.",
+      "recommendedTone": "Polite, crisp, zero inbox noise",
+      "estimatedSeconds": 15,
+      "audioCueSteps": [
+        "Verify you clicked 'Reply' (sender only), NOT 'Reply All'.",
+        "Keep the subject line intact so HR can filter replies.",
+        "Put your two answers on clean bullet lines.",
+        "Close with a brief thank you and your name."
+      ],
+      "sampleScript": "Hi Maya, thanks for organizing! My details: T-shirt size: M, Dietary preference: Vegetarian. Best, Aarav",
+      "draftOptions": [
+        {
+          "label": "Reply All noise",
+          "text": "[Reply All] Thanks so much!! I'm size M and vegetarian!",
+          "isRecommended": false,
+          "feedback": "Triggers 49 unnecessary notifications for people who don't need this."
+        },
+        {
+          "label": "Direct reply",
+          "text": "[Reply to Sender] Hi Maya, thanks for organizing! Size: M, Dietary: Vegetarian. Best, Aarav",
+          "isRecommended": true,
+          "feedback": "Clean, easy to log, and keeps the group inbox quiet."
+        }
+      ],
+      "toneKeywords": ["thanks", "size", "dietary", "best", "organizing", "hi"]
+    }
+  },
+  {
+    "id": "sg_email_delay",
+    "title": "Flagging a Missed Deadline by Email",
+    "category": "email",
+    "workModes": ["remote", "hybrid", "onsite", "internship"],
+    "summary": "You realize a deliverable promised for 5 PM will slip to tomorrow afternoon.",
+    "context": "Client-adjacent or manager-tracked project deliverable.",
+    "rationale": "Silence until after a deadline erodes trust far more than a delay itself. Proactive communication with a clear reason, mitigation plan, and new ETA signals ownership and reliability.",
+    "commonMistake": "Waiting until 6 PM (or the next morning) and writing 'Sorry, I couldn't finish on time.'",
+    "betterResponse": "Flag it as soon as you know, share what is complete vs. remaining, propose a realistic new ETA, and ask if priorities should shift.",
+    "linkedChecklistId": "dd_email_ownership",
+    "linkedChecklistLabel": "Email Tone & Proactive Updates",
+    "roleplay": {
+      "prompt": "It's 1 PM and you discover a data mismatch that will delay your 5 PM report until tomorrow noon.",
+      "speakerRole": "Manager",
+      "speakerCue": "You're writing the heads-up email before it becomes a surprise.",
+      "recommendedTone": "Accountable, calm, solution-focused",
+      "estimatedSeconds": 25,
+      "audioCueSteps": [
+        "Lead with the headline: the report will slip to tomorrow at noon.",
+        "State what is done and the concrete blocker you found.",
+        "Avoid over-apologizing; focus on the recovery plan.",
+        "Offer an interim snapshot if helpful."
+      ],
+      "sampleScript": "Subject: Update on Q3 Report ETA — moving to Wed 12 PM. Hi Sam, flagging early that I hit a mismatch in the region totals that needs validation. Sections 1–3 are complete; I'm confirming the fix now and will deliver the verified report by tomorrow at 12 PM. Happy to send the draft sections today if useful.",
+      "draftOptions": [
+        {
+          "label": "Vague & late",
+          "text": "Sorry I'm running behind, the report might be a bit delayed. Will send when I can.",
+          "isRecommended": false,
+          "feedback": "No new ETA and no context leaves your manager unable to plan."
+        },
+        {
+          "label": "Clear ownership",
+          "text": "Flagging early: Q3 Report ETA is now Wed 12 PM due to a region-totals mismatch. Sections 1–3 are done; happy to share the draft today.",
+          "isRecommended": true,
+          "feedback": "Builds trust with early notice, progress visibility, and a concrete ETA."
+        }
+      ],
+      "toneKeywords": ["flagging", "early", "eta", "complete", "tomorrow", "draft", "update"]
+    }
+  },
+  {
+    "id": "sg_feedback_receiving",
+    "title": "Receiving Constructive Feedback in a 1:1",
+    "category": "feedback",
+    "workModes": ["remote", "hybrid", "onsite", "internship"],
+    "summary": "Your manager tells you your written status updates are too vague for stakeholders.",
+    "context": "Bi-weekly 1:1 check-in or mid-internship review.",
+    "rationale": "Responding with defensiveness or a flat 'ok' shuts down coaching. Showing curiosity and summarizing one concrete next step tells your manager you are coachable and invested in growth.",
+    "commonMistake": "Saying 'Ok' or immediately explaining 'Well, nobody told me what format to use.'",
+    "betterResponse": "Thank them for pointing it out, ask one clarifying question or for an example, and confirm the habit you will try next week.",
+    "linkedChecklistId": "dd_feedback_coachable",
+    "linkedChecklistLabel": "Receiving Feedback Gracefully",
+    "roleplay": {
+      "prompt": "Your manager says: 'Your Friday updates leave out blockers and next steps, so leadership has to follow up.'",
+      "speakerRole": "Manager",
+      "speakerCue": "We'd love more visibility before the Monday sync.",
+      "recommendedTone": "Open, grounded, growth-minded",
+      "estimatedSeconds": 22,
+      "audioCueSteps": [
+        "Take a calm breath — feedback is a sign they're investing in you.",
+        "Thank them specifically before explaining anything.",
+        "Ask for a quick example of what 'good' looks like.",
+        "Commit to trying it on the very next update."
+      ],
+      "sampleScript": "Thanks for flagging that — I didn't realize the blockers were getting missed. Could you point me to one team update that hits the right level of detail? I'll switch to a Done / Next / Blockers format starting this Friday.",
+      "draftOptions": [
+        {
+          "label": "Defensive",
+          "text": "I usually just write what I worked on. Nobody gave me a template when I joined.",
+          "isRecommended": false,
+          "feedback": "Shifts blame instead of solving the stakeholder visibility gap."
+        },
+        {
+          "label": "Coachable & concrete",
+          "text": "Thanks for flagging that. Could you share a quick example of a strong update? I'll use Done / Next / Blockers starting Friday.",
+          "isRecommended": true,
+          "feedback": "Signals maturity, curiosity, and immediate follow-through."
+        }
+      ],
+      "toneKeywords": ["thanks", "example", "flagging", "next", "friday", "format", "appreciate"]
+    }
+  },
+  {
+    "id": "sg_feedback_pr_review",
+    "title": "Handling Direct Comments on Code or Drafts",
+    "category": "feedback",
+    "workModes": ["remote", "hybrid", "onsite", "internship"],
+    "summary": "A reviewer leaves 8 blunt comments on your first pull request or document draft.",
+    "context": "Asynchronous review where written comments can feel sharper than intended.",
+    "rationale": "Written feedback lacks vocal warmth, so it is easy to misread brevity as anger. Treating review comments as shared quality checks keeps collaboration fast and avoids unnecessary tension.",
+    "commonMistake": "Arguing in the thread on every minor style comment or ignoring comments you disagree with.",
+    "betterResponse": "Batch minor fixes cleanly, acknowledge good catches, and move nuanced disagreements to a quick 5-minute call.",
+    "linkedChecklistId": "dd_feedback_reviews",
+    "linkedChecklistLabel": "Review & Feedback Habits",
+    "roleplay": {
+      "prompt": "A reviewer comments: 'This logic is duplicated and hard to follow. Split it into a helper.'",
+      "speakerRole": "Peer Reviewer",
+      "speakerCue": "Waiting on your reply in the review thread.",
+      "recommendedTone": "Collaborative, concise, ego-free",
+      "estimatedSeconds": 18,
+      "audioCueSteps": [
+        "Assume positive intent — they want the codebase maintainable.",
+        "If you agree, confirm the change simply.",
+        "If you have context they don't, share it neutrally as a question.",
+        "Avoid sarcastic or curt one-word replies."
+      ],
+      "sampleScript": "Good catch — I'll extract the validation into a shared helper and add a quick unit test. Let me know if the naming looks clear once I push.",
+      "draftOptions": [
+        {
+          "label": "Curt / defensive",
+          "text": "It works fine like this, I don't think it needs to be changed.",
+          "isRecommended": false,
+          "feedback": "Blocks collaboration without addressing readability for future teammates."
+        },
+        {
+          "label": "Collaborative reply",
+          "text": "Good catch — I'll extract this into a helper and add a quick test so it's easier to follow.",
+          "isRecommended": true,
+          "feedback": "Acknowledges the suggestion and closes the loop clearly."
+        }
+      ],
+      "toneKeywords": ["good catch", "extract", "thanks", "updated", "test", "clear"]
+    }
+  }
+]

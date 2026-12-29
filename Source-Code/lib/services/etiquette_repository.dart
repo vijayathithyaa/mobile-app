@@ -11,7 +11,7 @@ class EtiquetteRepository {
       QuickModuleCardData(
         title: 'Situation Guides',
         subtitle: 'Step-by-step playbooks for tricky moments',
-        countLabel: '12 scenarios',
+        countLabel: '8 scenarios',
         icon: Icons.explore_outlined,
         destination: AppDestination.guides,
         accentColor: Color(0xFF2C4B7C),
@@ -19,7 +19,7 @@ class EtiquetteRepository {
       QuickModuleCardData(
         title: "Do/Don't Lists",
         subtitle: 'Fast comparisons before you speak or send',
-        countLabel: '8 checklists',
+        countLabel: '10 checklists',
         icon: Icons.rule_outlined,
         destination: AppDestination.doDont,
         accentColor: Color(0xFF1F7A6F),
@@ -48,7 +48,7 @@ class EtiquetteRepository {
       EtiquetteMistake(
         id: 'm1',
         title: 'Sending just "Hi" with no context',
-        category: EtiquetteCategory.messaging,
+        category: EtiquetteCategory.slack,
         impact: MistakeImpact.medium,
         mistakeSummary:
             'Pinging a teammate "Hey, got a minute?" and waiting for a reply before stating what you need.',

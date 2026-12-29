@@ -1,0 +1,102 @@
+[
+  {
+    "id": "dd_meeting_punctuality",
+    "title": "Meeting Entry & Time Respect",
+    "category": "meetings",
+    "workModes": ["remote", "hybrid", "onsite", "internship"],
+    "isHighRisk": true,
+    "doText": "Join 1–2 minutes early, muted if entering late, and catch up from notes after.",
+    "dontText": "Interrupt an active presentation with 'Sorry I'm late, what did I miss?'",
+    "rationale": "First impressions in meetings are shaped by whether you protect the group's time. Entering quietly prevents double-disruption and shows calm professionalism."
+  },
+  {
+    "id": "dd_meeting_disagree",
+    "title": "Constructive Meeting Voice",
+    "category": "meetings",
+    "workModes": ["remote", "hybrid", "onsite", "internship"],
+    "isHighRisk": false,
+    "doText": "Frame disagreement around shared goals, concrete risks, and curious questions.",
+    "dontText": "Shut down a teammate's proposal with 'That won't work' or stay silent on big risks.",
+    "rationale": "Senior colleagues trust freshers who surface risks calmly and invite trade-off discussions rather than arguing positions."
+  },
+  {
+    "id": "dd_meeting_agenda",
+    "title": "Calendar Invites & Prep",
+    "category": "meetings",
+    "workModes": ["remote", "hybrid", "onsite"],
+    "isHighRisk": false,
+    "doText": "Add a clear title, 2-line goal, and any pre-read links to every invite you send.",
+    "dontText": "Send blank 30-minute invites titled 'Sync' or 'Quick Chat' with no context.",
+    "rationale": "An agenda helps introverts and busy leads prepare in advance, cutting wasted meeting time in half."
+  },
+  {
+    "id": "dd_onsite_shared",
+    "title": "Shared Desks & Office Space",
+    "category": "meetings",
+    "workModes": ["hybrid", "onsite", "internship"],
+    "isHighRisk": true,
+    "doText": "Move phone calls to booths or meeting rooms and leave shared tables tidy.",
+    "dontText": "Take loud speakerphone calls at your desk or leave used mugs in conference rooms.",
+    "rationale": "Physical office etiquette builds daily goodwill with teammates who share your floor and quiet focus zones."
+  },
+  {
+    "id": "dd_slack_async",
+    "title": "Async Messaging & No-Hello",
+    "category": "slack",
+    "workModes": ["remote", "hybrid", "internship"],
+    "isHighRisk": true,
+    "doText": "Combine greeting, context, what you tried, and your specific ask in one message.",
+    "dontText": "Send just 'Hi' or 'Got a minute?' and wait for a reply before asking your question.",
+    "rationale": "Single-message asks save everyone context-switching energy and make it far easier for colleagues across time zones to help."
+  },
+  {
+    "id": "dd_slack_boundaries",
+    "title": "Channel Etiquette & Boundaries",
+    "category": "slack",
+    "workModes": ["remote", "hybrid", "internship"],
+    "isHighRisk": true,
+    "doText": "Use threads, schedule late messages for morning, and reserve @here for true blockers.",
+    "dontText": "Ping managers after hours without urgency framing or flood main channels with 1:1 chats.",
+    "rationale": "Healthy async norms prevent burnout and keep team channels searchable for everyone."
+  },
+  {
+    "id": "dd_email_recipients",
+    "title": "Email Recipients & Subject Clarity",
+    "category": "email",
+    "workModes": ["remote", "hybrid", "onsite", "internship"],
+    "isHighRisk": false,
+    "doText": "Use descriptive subject lines and click Reply (not Reply All) for personal responses.",
+    "dontText": "Hit Reply All with 'Thanks!' or personal scheduling details on large distribution lists.",
+    "rationale": "Careful recipient hygiene spares coworkers dozens of irrelevant pings and signals attention to detail."
+  },
+  {
+    "id": "dd_email_ownership",
+    "title": "Email Tone & Proactive Updates",
+    "category": "email",
+    "workModes": ["remote", "hybrid", "onsite", "internship"],
+    "isHighRisk": true,
+    "doText": "Flag schedule risks early with progress, reason, and a realistic new ETA.",
+    "dontText": "Go silent past a deadline or send vague excuses like 'Still working on it.'",
+    "rationale": "Managers can adjust around an early heads-up, but surprises break downstream commitments and trust."
+  },
+  {
+    "id": "dd_feedback_coachable",
+    "title": "Receiving Feedback Gracefully",
+    "category": "feedback",
+    "workModes": ["remote", "hybrid", "onsite", "internship"],
+    "isHighRisk": true,
+    "doText": "Thank the giver, ask for one example, and share the concrete change you'll try next.",
+    "dontText": "Reply with a bare 'ok', shut down, or blame missing instructions immediately.",
+    "rationale": "Coachability is one of the strongest signals managers look for during onboarding and internships."
+  },
+  {
+    "id": "dd_feedback_reviews",
+    "title": "Review & Feedback Habits",
+    "category": "feedback",
+    "workModes": ["remote", "hybrid", "onsite", "internship"],
+    "isHighRisk": false,
+    "doText": "Assume positive intent in written comments and hop on a quick call if a thread gets tense.",
+    "dontText": "Take brief PR/draft critiques personally or ignore suggestions without closing the loop.",
+    "rationale": "Text removes facial expressions and warmth; moving nuanced debates to voice resolves them faster and builds rapport."
+  }
+]
