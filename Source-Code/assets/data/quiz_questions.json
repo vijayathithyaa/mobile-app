@@ -1,0 +1,122 @@
+[
+  {
+    "id": "q_meeting_late",
+    "ruleId": "dd_meeting_punctuality",
+    "category": "meetings",
+    "prompt": "You join a 10-person standup 6 minutes late while the lead is sharing blockers. What is the best move?",
+    "options": [
+      "Unmute immediately and ask for a quick recap.",
+      "Join muted, take notes, and catch up async after.",
+      "Leave the call and wait for the recording next week.",
+      "Explain traffic details to the group before continuing."
+    ],
+    "correctIndex": 1,
+    "expectedAction": "Enter muted without interrupting the speaker and review notes or ask a teammate privately after.",
+    "organizationalImpact": "Protects group momentum and avoids pulling 9 colleagues out of flow for one person's delay."
+  },
+  {
+    "id": "q_meeting_disagree",
+    "ruleId": "dd_meeting_disagree",
+    "category": "meetings",
+    "prompt": "A senior engineer suggests skipping validation to hit Tuesday's launch. How should you raise your concern?",
+    "options": [
+      "Stay silent so you don't sound difficult.",
+      "Say firmly: 'Skipping validation is a bad idea.'",
+      "Align on the Tuesday goal, name the specific risk, and propose a small check.",
+      "Message your manager privately after launch fails."
+    ],
+    "correctIndex": 2,
+    "expectedAction": "Anchor on the shared deadline, surface the concrete risk calmly, and offer a lightweight option.",
+    "organizationalImpact": "Preserves psychological safety while helping teams catch costly bugs before customers see them."
+  },
+  {
+    "id": "q_slack_no_hello",
+    "ruleId": "dd_slack_async",
+    "category": "slack",
+    "prompt": "You're blocked on staging DB access and need Priya's help on Slack. Which message respects her focus?",
+    "options": [
+      "'Hey Priya, got a minute?'",
+      "'Hi!' (wait for her reply, then explain)",
+      "'Urgent!! Call me when you see this.'",
+      "'Hi Priya — hitting a port 5432 timeout on staging. Checked VPN and .env. When you have 5 mins, could you confirm the host?'"
+    ],
+    "correctIndex": 3,
+    "expectedAction": "Bundle greeting, context, what you already tried, and your specific ask in a single message.",
+    "organizationalImpact": "Eliminates double interruptions and enables faster async problem-solving across busy teams."
+  },
+  {
+    "id": "q_slack_after_hours",
+    "ruleId": "dd_slack_boundaries",
+    "category": "slack",
+    "prompt": "You finish a deck at 9:30 PM and want your manager to review it tomorrow. What should you do?",
+    "options": [
+      "Tag @here in the team channel so it doesn't get missed.",
+      "Schedule send for 9:00 AM or label it 'Not urgent tonight — for tomorrow morning.'",
+      "DM them 'Can you glance at this?' with no urgency label.",
+      "Email twice to make sure they see it before bed."
+    ],
+    "correctIndex": 1,
+    "expectedAction": "Use scheduled send or explicitly remove off-hours pressure with a next-day review time.",
+    "organizationalImpact": "Prevents unnecessary burnout and signals mature respect for team work-life boundaries."
+  },
+  {
+    "id": "q_email_reply_all",
+    "ruleId": "dd_email_recipients",
+    "category": "email",
+    "prompt": "HR emails 50 interns asking for T-shirt sizes. How do you respond?",
+    "options": [
+      "Hit Reply All so everyone sees your preference.",
+      "Click Reply (sender only) with a concise bullet answer.",
+      "Start a brand-new thread with a blank subject line.",
+      "Forward it to your engineering team channel."
+    ],
+    "correctIndex": 1,
+    "expectedAction": "Use Reply to sender whenever your answer only affects the organizer.",
+    "organizationalImpact": "Avoids generating dozens of distracting notifications across the organization."
+  },
+  {
+    "id": "q_email_delay",
+    "ruleId": "dd_email_ownership",
+    "category": "email",
+    "prompt": "At 1 PM you realize a 5 PM report will slip until tomorrow noon. What builds the most trust?",
+    "options": [
+      "Stay quiet and hope to finish late tonight.",
+      "Flag the slip immediately with what's done, the blocker, and a new Wed 12 PM ETA.",
+      "Send a vague note at 6 PM saying 'Running behind.'",
+      "Ask someone else to email your manager for you."
+    ],
+    "correctIndex": 1,
+    "expectedAction": "Escalate schedule risks early with clear progress visibility and a realistic updated ETA.",
+    "organizationalImpact": "Gives stakeholders room to replan dependencies before a delay causes downstream fire drills."
+  },
+  {
+    "id": "q_feedback_coachable",
+    "ruleId": "dd_feedback_coachable",
+    "category": "feedback",
+    "prompt": "Your manager says your Friday updates omit blockers. What is the strongest response?",
+    "options": [
+      "Say 'ok' and change the subject.",
+      "Explain that nobody handed you a template during onboarding.",
+      "Thank them, ask for one example of a great update, and commit to Done/Next/Blockers.",
+      "Stop sending Friday updates until asked."
+    ],
+    "correctIndex": 2,
+    "expectedAction": "Acknowledge the feedback openly, clarify expectations, and state one concrete change.",
+    "organizationalImpact": "Demonstrates coachability and improves leadership visibility into risks ahead of Monday syncs."
+  },
+  {
+    "id": "q_feedback_review",
+    "ruleId": "dd_feedback_reviews",
+    "category": "feedback",
+    "prompt": "A peer leaves blunt comments on your first PR asking you to split a helper function. How do you reply?",
+    "options": [
+      "'It works fine as is, no need to change it.'",
+      "Ignore the comment and merge anyway.",
+      "'Good catch — I'll extract the helper and add a quick test so it's easier to follow.'",
+      "Complain in a separate DM to another intern."
+    ],
+    "correctIndex": 2,
+    "expectedAction": "Assume positive intent, confirm the cleanup, and jump on a short call only if genuinely ambiguous.",
+    "organizationalImpact": "Keeps code quality high and encourages senior engineers to keep investing time in mentoring you."
+  }
+]

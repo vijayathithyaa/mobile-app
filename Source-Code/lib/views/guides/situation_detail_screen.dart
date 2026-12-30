@@ -5,12 +5,15 @@ import '../../models/etiquette_models.dart';
 import '../../theme/app_theme.dart';
 import '../../viewmodels/do_dont_viewmodel.dart';
 import '../../viewmodels/navigation_viewmodel.dart';
+import '../../viewmodels/progress_viewmodel.dart';
 import '../../widgets/roleplay_rehearsal_panel.dart';
 
-/// Scenario detail view explaining etiquette rationale, showing a Common
-/// Mistake vs. Better Response comparison, offering audio/text roleplay
-/// rehearsals, and deep-linking to the matching Do/Don't checklist rule.
-class SituationDetailScreen extends ConsumerWidget {
+enum _Perspective { fresher, manager, buddy }
+
+/// Scenario detail view explaining etiquette rationale, Manager/Buddy
+/// perspective toggle, Common Mistake vs. Better Response comparison,
+/// audio/text roleplay rehearsals, and deep-linking to the Do/Don't rule.
+class SituationDetailScreen extends ConsumerStatefulWidget {
   const SituationDetailScreen({
     super.key,
     required this.guide,
@@ -19,7 +22,38 @@ class SituationDetailScreen extends ConsumerWidget {
   final SituationGuide guide;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<SituationDetailScreen> createState() =>
+      _SituationDetailScreenState();
+}
+
+class _SituationDetailScreenState extends ConsumerState<SituationDetailScreen> {
+  _Perspective _perspective = _Perspective.fresher;
+
+  @override
+  void initState() {
+    super.initState();
+    Future.microtask(() {
+      if (!mounted) return;
+      ref
+          .read(progressViewModelProvider.notifier)
+          .markGuideViewed(widget.guide.id);
+    });
+  }
+
+  String _perspectiveCopy() {
+    final guide = widget.guide;
+    return switch (_perspective) {
+      _Perspective.fresher => guide.rationale,
+      _Perspective.manager =>
+        'Manager lens: Senior leads watch for predictable habits here. ${guide.rationale} Showing ownership early lowers supervision overhead and builds promotion trust.',
+      _Perspective.buddy =>
+        'Buddy lens: Peers appreciate teammates who protect focus time. ${guide.betterResponse}',
+    };
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final guide = widget.guide;
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
@@ -117,9 +151,29 @@ class SituationDetailScreen extends ConsumerWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 10),
+                  SegmentedButton<_Perspective>(
+                    segments: const [
+                      ButtonSegment(
+                        value: _Perspective.fresher,
+                        label: Text('Fresher'),
+                      ),
+                      ButtonSegment(
+                        value: _Perspective.manager,
+                        label: Text('Manager'),
+                      ),
+                      ButtonSegment(
+                        value: _Perspective.buddy,
+                        label: Text('Buddy'),
+                      ),
+                    ],
+                    selected: {_perspective},
+                    onSelectionChanged: (s) =>
+                        setState(() => _perspective = s.first),
+                  ),
+                  const SizedBox(height: 10),
                   Text(
-                    guide.rationale,
+                    _perspectiveCopy(),
                     style: textTheme.bodyMedium?.copyWith(height: 1.45),
                   ),
                 ],
@@ -162,7 +216,7 @@ class SituationDetailScreen extends ConsumerWidget {
                             color: AppTheme.accentTeal, size: 20),
                         const SizedBox(width: 8),
                         Text(
-                          'Linked Do/Don\'t Checklist',
+                          "Linked Do/Don't Checklist",
                           style: textTheme.titleSmall?.copyWith(
                             fontWeight: FontWeight.w800,
                           ),

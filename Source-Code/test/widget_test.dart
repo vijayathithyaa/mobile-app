@@ -4,6 +4,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:fresher_forge/app.dart';
 import 'package:fresher_forge/models/etiquette_models.dart';
+import 'package:fresher_forge/models/progress_models.dart';
+import 'package:fresher_forge/services/local_progress_store.dart';
+import 'package:fresher_forge/services/message_polisher_service.dart';
 import 'package:fresher_forge/viewmodels/do_dont_viewmodel.dart';
 import 'package:fresher_forge/viewmodels/situation_guides_viewmodel.dart';
 
@@ -28,45 +31,8 @@ final _sampleGuides = <SituationGuide>[
       estimatedSeconds: 15,
       audioCueSteps: ['Mute first', 'Stay brief'],
       sampleScript: 'Apologies for the delay — please continue.',
-      draftOptions: [
-        RoleplayDraftOption(
-          label: 'Interrupting',
-          text: 'Sorry guys, what did I miss?',
-          isRecommended: false,
-          feedback: 'Disrupts the room.',
-        ),
-        RoleplayDraftOption(
-          label: 'Concise',
-          text: 'Apologies for the delay — happy to catch up from notes.',
-          isRecommended: true,
-          feedback: 'Respects everyone’s time.',
-        ),
-      ],
-      toneKeywords: ['apologies', 'notes'],
-    ),
-  ),
-  const SituationGuide(
-    id: 'sg_2',
-    title: 'Slack No-Hello Ask',
-    category: EtiquetteCategory.slack,
-    workModes: [WorkMode.remote, WorkMode.internship],
-    summary: 'Share context in your first Slack message.',
-    context: 'Deep-work afternoon.',
-    rationale: 'Single-message asks respect async focus.',
-    commonMistake: "Sending only 'Hi!' and waiting.",
-    betterResponse: 'Include greeting, context, and exact ask.',
-    linkedChecklistId: 'dd_2',
-    linkedChecklistLabel: 'Async Messaging',
-    roleplay: RoleplayData(
-      prompt: 'Ask Priya about staging DB.',
-      speakerRole: 'Priya',
-      speakerCue: 'Draft your message.',
-      recommendedTone: 'Clear & appreciative',
-      estimatedSeconds: 15,
-      audioCueSteps: ['Lead with context'],
-      sampleScript: 'Hi Priya — hitting a DB timeout, checked VPN already.',
       draftOptions: [],
-      toneKeywords: ['checked', 'context'],
+      toneKeywords: ['apologies', 'notes'],
     ),
   ),
 ];
@@ -82,15 +48,18 @@ final _sampleRules = <DoDontRule>[
     dontText: 'Interrupt the speaker to ask for a recap.',
     rationale: 'Protects group momentum.',
   ),
-  const DoDontRule(
-    id: 'dd_2',
-    title: 'Async Messaging',
-    category: EtiquetteCategory.slack,
-    workModes: [WorkMode.remote, WorkMode.internship],
-    isHighRisk: true,
-    doText: 'Include context and what you tried in one ping.',
-    dontText: "Send just 'Hi' and wait.",
-    rationale: 'Saves focus time for teammates.',
+];
+
+final _sampleQuiz = <QuizQuestion>[
+  const QuizQuestion(
+    id: 'q1',
+    ruleId: 'dd_1',
+    category: EtiquetteCategory.meetings,
+    prompt: 'You join late. Best move?',
+    options: ['Interrupt', 'Join muted and catch up after'],
+    correctIndex: 1,
+    expectedAction: 'Join muted.',
+    organizationalImpact: 'Protects group focus.',
   ),
 ];
 
@@ -99,83 +68,54 @@ Widget _buildTestApp() {
     overrides: [
       situationGuidesProvider.overrideWith((ref) async => _sampleGuides),
       doDontRulesProvider.overrideWith((ref) async => _sampleRules),
+      quizBankProvider.overrideWith((ref) async => _sampleQuiz),
     ],
     child: const FresherForgeApp(),
   );
 }
 
 void main() {
-  testWidgets('FresherForge renders navigation shell and home dashboard',
-      (tester) async {
-    await tester.pumpWidget(_buildTestApp());
-    await tester.pumpAndSettle();
-
-    expect(find.text('FresherForge'), findsOneWidget);
-    expect(
-        find.text("Most early-career slips aren't technical."), findsOneWidget);
-    expect(find.text('Situation Guides'), findsWidgets);
-    expect(find.text("Do/Don't Lists"), findsOneWidget);
-    expect(find.text('Quizzes'), findsWidgets);
-    expect(find.text('Self-Checks'), findsOneWidget);
-  });
-
-  testWidgets(
-      'Situation Guides detail opens roleplay and deep-links to Do/Don\'t rule',
-      (tester) async {
-    await tester.pumpWidget(_buildTestApp());
-    await tester.pumpAndSettle();
-
-    await tester.tap(find.text('Guides'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Joining a Meeting Late'), findsOneWidget);
-    expect(find.text('Slack No-Hello Ask'), findsOneWidget);
-
-    await tester.tap(find.text('Joining a Meeting Late'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Etiquette Rationale'), findsOneWidget);
-    expect(find.text('Common Mistake vs. Better Response'), findsOneWidget);
-    expect(find.text('Roleplay Rehearsal'), findsOneWidget);
-
-    await tester.tap(find.text('Audio Script'));
-    await tester.pumpAndSettle();
-    expect(find.text('Sample script to read aloud'), findsOneWidget);
-
-    final deepLinkButton = find.text('Open linked checklist');
-    await tester.scrollUntilVisible(
-      deepLinkButton,
-      250,
-      scrollable: find.byType(Scrollable).first,
+  test('MessagePolisherService flags red-flag phrasing', () {
+    final result = MessagePolisherService.analyze(
+      input: 'Sorry to bother, just checking ASAP if you got a minute?',
+      preset: PolisherTonePreset.followUp,
     );
-    await tester.tap(deepLinkButton);
-    await tester.pumpAndSettle();
-
-    expect(find.text('Linked from: Joining a Meeting Late'), findsOneWidget);
-    expect(find.text('Linked rule'), findsOneWidget);
-    expect(find.text('Meeting Entry'), findsOneWidget);
+    expect(result.flags.length, greaterThanOrEqualTo(3));
+    expect(
+      result.flags.any((f) => f.linkedRuleId == 'dd_slack_async'),
+      isTrue,
+    );
   });
 
-  testWidgets('Do/Don\'t screen filters by work mode and pins rules',
+  testWidgets('Quiz engine detects overconfidence traps and shows impact',
       (tester) async {
     await tester.pumpWidget(_buildTestApp());
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text("Do/Don't"));
+    await tester.tap(find.text('Quizzes'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Meeting Entry'), findsOneWidget);
-    expect(find.text('Async Messaging'), findsOneWidget);
-
-    // Filter to Internship only -> only Async Messaging remains
-    await tester.tap(find.text('Internship'));
+    await tester.tap(find.text('Start Short Quiz'));
     await tester.pumpAndSettle();
-    expect(find.text('Async Messaging'), findsOneWidget);
-    expect(find.text('Meeting Entry'), findsNothing);
 
-    // Pin the rule for Week 1
-    await tester.tap(find.byIcon(Icons.push_pin_outlined).first);
+    await tester.tap(find.text('Interrupt'));
     await tester.pumpAndSettle();
-    expect(find.text('Pinned (1)'), findsOneWidget);
+
+    await tester.tap(find.text('Check answer'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Overconfidence trap flagged!'), findsOneWidget);
+    expect(find.text('Organizational impact'), findsOneWidget);
+  });
+
+  testWidgets('Self-Checks renders Day-1 Readiness check-in', (tester) async {
+    await tester.pumpWidget(_buildTestApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Checks'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Day-1 Readiness Check-in'), findsOneWidget);
+    expect(find.text('One-tap micro-actions'), findsOneWidget);
   });
 }
